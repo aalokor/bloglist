@@ -7,7 +7,7 @@ services:
       MONGO_INITDB_DATABASE: the_database
     volumes:
       - ./backend/models/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js
-      - mongo_data:/data/db
+      - mongo_data_dev:/data/db
 
   server:
     image: bloglist-backend-dev
@@ -34,9 +34,10 @@ services:
       - ./nginx.dev.conf:/etc/nginx/nginx.conf:ro
     ports:
       - 8080:80
-    container_name: bloglist-reverse-proxy
+    container_name: bloglist-reverse-proxy-dev
     depends_on:
       - server
+      - app
 
 volumes:
-  mongo_data:
+  mongo_data_dev:
